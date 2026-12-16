@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================  ANIMASI PANENIKAN  ===================== */
+
+@keyframes fadeUp {
+    from { opacity: 0; translate: 0 14px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@keyframes popIn {
+    from { opacity: 0; scale: .94; translate: 0 10px; }
+    to   { opacity: 1; scale: 1;   translate: 0 0; }
+}
+@keyframes slideDown {
+    from { opacity: 0; translate: 0 -10px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@keyframes autoHide {
+    to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; overflow: hidden; }
+}
+@keyframes shake {
+    0%, 100% { translate: 0 0; }
+    25% { translate: -5px 0; }
+    75% { translate: 5px 0; }
+}
+@keyframes barGrow {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+@keyframes badgePop {
+    0%   { scale: .4; }
+    60%  { scale: 1.25; }
+    100% { scale: 1; }
+}
+@keyframes navPop {
+    0%   { transform: translateY(0) scale(1); }
+    40%  { transform: translateY(-4px) scale(1.15); }
+    100% { transform: translateY(0) scale(1); }
+}
+@keyframes renang {
+    0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+    50%      { transform: translate(-26px, -8px) rotate(4deg); }
+}
+
+/* Setiap halaman masuk dengan lembut */
+main { animation: fadeUp .4s ease backwards; }
+
+/* Kartu / elemen dalam grid muncul berurutan */
+.anim-stagger > * { animation: fadeUp .45s ease backwards; }
+.anim-stagger > *:nth-child(1)  { animation-delay: .04s; }
+.anim-stagger > *:nth-child(2)  { animation-delay: .09s; }
+.anim-stagger > *:nth-child(3)  { animation-delay: .14s; }
+.anim-stagger > *:nth-child(4)  { animation-delay: .19s; }
+.anim-stagger > *:nth-child(5)  { animation-delay: .24s; }
+.anim-stagger > *:nth-child(6)  { animation-delay: .29s; }
+.anim-stagger > *:nth-child(7)  { animation-delay: .34s; }
+.anim-stagger > *:nth-child(8)  { animation-delay: .39s; }
+.anim-stagger > *:nth-child(n+9) { animation-delay: .44s; }
+
+/* Kartu produk: terangkat dan fotonya sedikit membesar saat disorot */
+.card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(8, 103, 138, .25); }
+.zoom-img { transition: transform .5s ease; }
+.card-hover:hover .zoom-img { transform: scale(1.07); }
+
+/* Tombol dan tautan terasa responsif */
+button, a { transition: background-color .15s ease, color .15s ease, box-shadow .2s ease, opacity .15s ease; }
+button:not(:disabled):active { transform: scale(.97); }
+
+/* Pesan sukses meluncur masuk lalu hilang sendiri; pesan galat bergetar sekali */
+div.bg-green-100.text-green-800 { animation: slideDown .4s ease backwards, autoHide .5s ease 4.5s forwards; }
+div.bg-red-100.text-red-800     { animation: slideDown .4s ease backwards, shake .4s ease .3s; }
+
+/* Batang grafik tumbuh dari bawah */
+.bar-grow { transform-origin: bottom; animation: barGrow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+*:nth-child(2) > .bar-grow { animation-delay: .07s; }
+*:nth-child(3) > .bar-grow { animation-delay: .14s; }
+*:nth-child(4) > .bar-grow { animation-delay: .21s; }
+*:nth-child(5) > .bar-grow { animation-delay: .28s; }
+*:nth-child(6) > .bar-grow { animation-delay: .35s; }
+*:nth-child(7) > .bar-grow { animation-delay: .42s; }
+
+/* Lencana keranjang */
+.badge-pop { animation: badgePop .45s ease backwards .3s; }
+
+/* Ikon navigasi bawah yang aktif */
+.nav-aktif svg { animation: navPop .45s ease; }
+
+/* Kartu login muncul, ikan di kepala halaman berenang pelan */
+.anim-pop { animation: popIn .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+.ikan-renang { animation: renang 7s ease-in-out infinite; }
+
+/* Hormati pengguna yang meminta gerakan dikurangi */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* =================  ANIMASI TOMBOL  ================= */
+
+@keyframes shine  { from { left: -75%; } to { left: 130%; } }
+@keyframes putar  { to { transform: rotate(360deg); } }
+@keyframes riak   { from { transform: scale(0); opacity: .35; } to { transform: scale(1); opacity: 0; } }
+@keyframes denyut {
+    0%   { box-shadow: 0 0 0 0 rgba(10, 126, 164, .45); }
+    70%  { box-shadow: 0 0 0 14px rgba(10, 126, 164, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(10, 126, 164, 0); }
+}
+@keyframes goyang {
+    0%, 100% { rotate: 0deg; }
+    25%      { rotate: -14deg; }
+    75%      { rotate: 14deg; }
+}
+
+/* Semua tombol dan tautan bergerak halus */
+button, a {
+    transition: background-color .15s ease, color .15s ease, box-shadow .2s ease,
+                opacity .15s ease, transform .15s ease, background-size .3s ease;
+}
+
+/* ---- Tombol utama (teal): terangkat + kilau menyapu ---- */
+button.bg-brand-600, a.bg-brand-600 { position: relative; overflow: hidden; }
+
+button.bg-brand-600::after, a.bg-brand-600::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .4), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+button.bg-brand-600:hover::after, a.bg-brand-600:hover::after { animation: shine .8s ease; }
+
+button.bg-brand-600:not(:disabled):hover, a.bg-brand-600:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(10, 126, 164, .6);
+}
+button.bg-brand-600:not(:disabled):active, a.bg-brand-600:active {
+    transform: translateY(0) scale(.96);
+    box-shadow: none;
+}
+
+/* ---- Tombol sekunder (biru muda): terisi teal saat disorot ---- */
+button.bg-brand-100:hover, a.bg-brand-100:hover {
+    background-color: #0A7EA4;
+    color: #fff;
+    transform: translateY(-2px);
+}
+button.bg-brand-50:hover, a.bg-brand-50:not(.text-sm):hover {
+    background-color: #D5EBF3;
+    transform: translateY(-2px);
+}
+button.bg-red-50:hover { background-color: #fee2e2; transform: translateY(-1px); }
+
+/* ---- Tautan teks: garis bawah meluncur dari kiri ---- */
+a.text-brand-600:not(.bg-brand-50):not(.nav-aktif):not(.hover\:underline),
+button.text-brand-600:not(.w-full),
+button.text-red-600:not(.w-full),
+a.text-red-600 {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 2px;
+}
+a.text-brand-600:not(.bg-brand-50):not(.nav-aktif):not(.hover\:underline):hover,
+button.text-brand-600:not(.w-full):hover,
+button.text-red-600:not(.w-full):hover,
+a.text-red-600:hover {
+    background-size: 100% 2px;
+}
+
+/* ---- Tombol utama yang penting berdenyut pelan ---- */
+form[action$="/checkout"] button[type="submit"],
+a[href$="/checkout"].bg-brand-600 {
+    animation: denyut 2.4s ease-out infinite;
+}
+
+/* ---- Ikon keranjang bergoyang saat disorot ---- */
+a[aria-label="Keranjang"]:hover svg { animation: goyang .5s ease; transform-origin: 50% 80%; }
+
+/* ---- Tombol + dan − pada jumlah kg ---- */
+button[aria-label="Tambah"]:hover, button[aria-label="Kurangi"]:hover {
+    background-color: #EAF5F9;
+    border-radius: .5rem;
+}
+button[aria-label="Tambah"]:active, button[aria-label="Kurangi"]:active { transform: scale(.85); }
+
+/* ---- Efek riak saat diklik (dibuat oleh JavaScript) ---- */
+.riak-efek {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    pointer-events: none;
+    animation: riak .6s ease-out forwards;
+}
+
+/* ---- Keadaan memuat setelah tombol kirim ditekan ---- */
+.memuat { position: relative; color: transparent !important; pointer-events: none; background-image: none !important; }
+.memuat::after { display: none !important; }
+.memuat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.15rem; height: 1.15rem;
+    border: 2px solid rgba(10, 126, 164, .25);
+    border-top-color: #0A7EA4;
+    border-radius: 9999px;
+    animation: putar .7s linear infinite;
+}
+button.bg-brand-600.memuat::before, button.bg-red-600.memuat::before {
+    border-color: rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+}
+/* =================  ANIMASI KARTU  ================= */
+
+@keyframes slideInKiri {
+    from { opacity: 0; translate: -28px 0; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@keyframes mengambang {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -5px; }
+}
+@keyframes gradasi {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@keyframes cahaya {
+    0%, 100% { box-shadow: 0 6px 16px -6px rgba(10, 126, 164, .35); }
+    50%      { box-shadow: 0 12px 28px -4px rgba(10, 126, 164, .7); }
+}
+@keyframes kedip {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .5; }
+}
+
+/* Kartu muncul dengan efek pop (pakai bersama kelas anim-stagger) */
+.stagger-pop > * { animation: popIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+
+/* Kartu daftar meluncur masuk dari kiri, satu per satu */
+.stagger-kiri > * { animation: slideInKiri .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+
+/* ---- Kartu metrik (Stok, Pesanan) ---- */
+.kartu-metrik { transition: transform .3s ease, box-shadow .3s ease; }
+.kartu-metrik:hover {
+    transform: translateY(-6px) rotate(-.8deg);
+    box-shadow: 0 16px 28px -10px rgba(8, 103, 138, .35);
+}
+.kartu-metrik:hover .ikon-ambang { color: #0A7EA4; }
+.ikon-ambang { animation: mengambang 3s ease-in-out infinite; transition: color .3s ease; }
+.kartu-metrik:nth-child(2) .ikon-ambang { animation-delay: .5s; }
+.kartu-metrik:nth-child(3) .ikon-ambang { animation-delay: 1s; }
+
+/* ---- Kartu omzet: gradasi bergerak dan bercahaya ---- */
+.stagger-pop > .kartu-omzet {
+    background: linear-gradient(120deg, #0A7EA4, #1B8DB0, #08678A, #0A7EA4);
+    background-size: 300% 300%;
+    animation:
+        popIn .5s cubic-bezier(.2, .8, .2, 1) backwards .14s,
+        gradasi 8s ease infinite,
+        cahaya 3s ease-in-out .8s infinite;
+}
+.kartu-omzet:hover { transform: translateY(-6px) rotate(.8deg) scale(1.02); }
+
+/* ---- Kartu pesanan terbaru ---- */
+.item-pesanan { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.item-pesanan:hover {
+    transform: translateX(6px);
+    border-color: #AAD6E6;
+    box-shadow: 0 8px 18px -8px rgba(8, 103, 138, .3);
+}
+.item-pesanan:hover .zoom-img { transform: scale(1.15) rotate(2deg); }
+
+/* ---- Kartu grafik ---- */
+.kartu-grafik { transition: box-shadow .3s ease, transform .3s ease; }
+.kartu-grafik:hover { box-shadow: 0 14px 26px -12px rgba(8, 103, 138, .3); transform: translateY(-3px); }
+.bar-grow { transition: filter .2s ease, transform .2s ease; }
+.bar-grow:hover { filter: brightness(1.15); }
+
+/* ---- Badge "Menunggu" berkedip pelan ---- */
+.badge-kedip { animation: kedip 1.6s ease-in-out infinite; }
+/* =================  ANIMASI ADMIN  ================= */
+
+/* ---- Baris tabel meluncur masuk dari kiri, lalu menyala saat disorot ---- */
+tbody > tr { animation: slideInKiri .45s cubic-bezier(.2, .8, .2, 1) backwards; transition: background-color .2s ease; }
+tbody > tr:hover { background-color: #F2F8FE; }
+tbody > tr:nth-child(1)  { animation-delay: .04s; }
+tbody > tr:nth-child(2)  { animation-delay: .08s; }
+tbody > tr:nth-child(3)  { animation-delay: .12s; }
+tbody > tr:nth-child(4)  { animation-delay: .16s; }
+tbody > tr:nth-child(5)  { animation-delay: .20s; }
+tbody > tr:nth-child(6)  { animation-delay: .24s; }
+tbody > tr:nth-child(7)  { animation-delay: .28s; }
+tbody > tr:nth-child(8)  { animation-delay: .32s; }
+tbody > tr:nth-child(n+9) { animation-delay: .36s; }
+
+/* ---- Kartu statistik dan grafik di halaman admin (Laporan, dll.) ---- */
+.shadow-sm.rounded-xl:not(.kartu-metrik):not(.kartu-grafik) {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.shadow-sm.rounded-xl:not(.kartu-metrik):not(.kartu-grafik):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 26px -12px rgba(8, 103, 138, .3);
+}
+.grid > .shadow-sm.rounded-xl:not(.kartu-metrik) { animation: popIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.grid > .shadow-sm.rounded-xl:nth-child(2) { animation-delay: .08s; }
+.grid > .shadow-sm.rounded-xl:nth-child(3) { animation-delay: .16s; }
+
+/* ---- Daftar kategori: baris meluncur masuk ---- */
+.divide-y > div { animation: slideInKiri .45s cubic-bezier(.2, .8, .2, 1) backwards; transition: background-color .2s ease; }
+.divide-y > div:hover { background-color: #F2F8FE; }
+.divide-y > div:nth-child(2) { animation-delay: .06s; }
+.divide-y > div:nth-child(3) { animation-delay: .12s; }
+.divide-y > div:nth-child(4) { animation-delay: .18s; }
+.divide-y > div:nth-child(5) { animation-delay: .24s; }
+.divide-y > div:nth-child(n+6) { animation-delay: .3s; }
+
+/* ---- Sidebar admin: menu bergeser dan titiknya membesar saat disorot ---- */
+aside nav a { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+aside nav a:hover { transform: translateX(5px); }
+aside nav a span { transition: transform .2s ease, background-color .2s ease; }
+aside nav a:hover span { transform: scale(1.6); background-color: #0A7EA4; }
